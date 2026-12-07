@@ -38,9 +38,72 @@ namespace AprenderAspNET9_Bootstrap.Controllers
 
 
 
+        public IActionResult Imagenes()
+        {
+            return View();
+        }
 
 
+        public IActionResult Colores()
+        {
+            return View();
+        }
 
+        public IActionResult Tablas()
+        {
+            return View();
+        }
+
+
+        public IActionResult Tamanios()
+        {
+            return View();
+        }
+
+
+        public IActionResult Formularios()
+        {
+            return View();
+        }
+
+
+        public IActionResult Espacios()
+        {
+            return View();
+        }
+
+
+        public IActionResult Texto()
+        {
+            return View();
+        }
+
+        public IActionResult Accordion()
+        {
+            return View();
+        }
+
+        public IActionResult Alertas()
+        {
+            return View();
+        }
+
+        public IActionResult Carrusel()
+        {
+            return View();
+        }
+
+
+        public IActionResult Menulateral()
+        {
+            return View();
+        }
+
+
+        public IActionResult Botones()
+        {
+            return View();
+        }
 
 
 

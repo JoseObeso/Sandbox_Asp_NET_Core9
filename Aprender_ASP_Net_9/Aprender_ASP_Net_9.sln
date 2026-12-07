@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37906.3 d17.14
+VisualStudioVersion = 17.14.37906.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aprender_ASP_Net_9", "Aprender_ASP_Net_9\Aprender_ASP_Net_9.csproj", "{DFA2608B-6591-42DA-A087-E4A83C15E201}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AprenderAspNET9_Bootstrap", "AprenderAspNET9_Bootstrap\AprenderAspNET9_Bootstrap.csproj", "{C1BA88C9-2C49-48B8-95F9-E5E2726DD4EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Proyecto1_Portafolio", "Proyecto1_Portafolio\Proyecto1_Portafolio.csproj", "{EE9F8346-77B0-4B98-B2C3-8591A2C67F54}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{C1BA88C9-2C49-48B8-95F9-E5E2726DD4EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C1BA88C9-2C49-48B8-95F9-E5E2726DD4EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C1BA88C9-2C49-48B8-95F9-E5E2726DD4EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE9F8346-77B0-4B98-B2C3-8591A2C67F54}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE9F8346-77B0-4B98-B2C3-8591A2C67F54}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE9F8346-77B0-4B98-B2C3-8591A2C67F54}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE9F8346-77B0-4B98-B2C3-8591A2C67F54}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

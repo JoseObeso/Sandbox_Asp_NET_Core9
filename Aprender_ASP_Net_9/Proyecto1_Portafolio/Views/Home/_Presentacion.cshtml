@@ -1,0 +1,54 @@
+﻿@{
+    string ConvertirEnMayusculas(string cadena)
+    {
+        return cadena.ToUpper();
+    }
+    DateTime DfechaNacimiento = DateTime.Now;
+    var Participantes = new List<string>() { "Paty de San Borja", "Paty de Surco Viejo", "Paty de Surco Nuevo", "Paty de Jesus Maria" };
+}
+
+
+
+<div class="row">
+
+    <div class="col-4">
+
+        <ul>
+            @foreach (var Novias in Participantes)
+            {
+                <li>"Novia : " @Novias; </li>
+            }
+
+        </ul>
+    </div>
+
+</div>
+
+<div class="row mb-4">
+    <div class="col-xs-12">
+        <div class="card bg-danger lineas">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item bg-light">Nombre: @Model.Nombre.ToUpper()</li>
+                <li class="list-group-item bg-warning">Profesion: @Model.Profesion.ToUpper()</li>
+                <li class="list-group-item bg-dark-subtle">Resumen: @Model.Resumen.ToUpper()</li>
+                <li class="list-group-item bg-info-subtle">Edad: @Model.Edad</li>
+
+                @if (@Model.Edad > 18)
+                {
+                    <li class="list-group-item bg-info-subtle">Eres Mayor de Edad</li>
+                }
+                else
+                {
+
+                    <li class="list-group-item bg-info-subtle">Eres menor de Edad</li>
+                }
+
+
+                <li class="list-group-item bg-info-subtle">Nacimiento: @DfechaNacimiento</li>
+                <li class="list-group-item bg-info-subtle">Lugar de Trabajo: @ConvertirEnMayusculas(@Model.Organizacion)</li>
+
+
+            </ul>
+        </div>
+    </div>
+</div>

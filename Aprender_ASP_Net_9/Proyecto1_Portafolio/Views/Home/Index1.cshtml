@@ -1,0 +1,14 @@
+﻿@model HomeIndexViewModel
+
+@if (Model.Proyectos != null)
+{
+    foreach (var proyecto in Model.Proyectos)
+    {
+        <div>
+            <h3>@proyecto.Titulo</h3>
+            <p>@proyecto.Descripcion</p>
+            <img src="@proyecto.ImagenURL" alt="@proyecto.Titulo" />
+            <a href="@proyecto.Link" target="_blank">Ver Proyecto</a>
+        </div>
+    }
+}

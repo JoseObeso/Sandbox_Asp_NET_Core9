@@ -34,12 +34,36 @@
     </div>
     <div class="col-6 Fondo_form">
         <h4 class="text-center">Registre su solicitud de tarjeta</h4>
+       
         <form asp-controller="TiposCuentas" asp-action="Crear" method="post">
             <div class="mb-3 m-4">
-                <label for="Nombre" class="form-label"></label>
-                <input type="text" class="form-control text-uppercase" id="Nombre" name="Nombre" aria-describedby="Nombre">
+                <label asp-for="Nombre" class="form-label"></label>
+                <input type="text" class="form-control text-uppercase" asp-for="Nombre">
             </div>
+
+            <div class="mb-3 m-4">
+                <label asp-for="Email" class="form-label"></label>
+                <input type="text" class="form-control" asp-for="Email">
+            </div>
+
+            <div class="mb-3 m-4">
+                <label asp-for="Edad" class="form-label"></label>
+                <input type="text" class="form-control" asp-for="Edad">
+            </div>
+
+            <div class="mb-3 m-4">
+                <label asp-for="TarjetaCredito" class="form-label"></label>
+                <input type="text" class="form-control" asp-for="TarjetaCredito">
+            </div>
+
+            <div class="mb-3 m-4">
+                <label asp-for="URL" class="form-label"></label>
+                <input type="text" class="form-control" asp-for="URL">
+            </div>
+
+
             <button type="submit" class="btn btn-primary m-4 text-center">Enviar</button>
+            <div asp-validation-summary="All" class="text-danger"></div>
         </form>
 
     </div>

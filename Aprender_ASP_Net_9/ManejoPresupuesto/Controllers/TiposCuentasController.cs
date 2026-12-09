@@ -12,7 +12,13 @@ namespace ManejoPresupuesto.Controllers
 
         public IActionResult Crear()
         {
-            return View();
+            var Modelo = new TiposCuentas
+            {
+                Edad = 18
+            };
+
+
+            return View(Modelo);
         }
 
         [HttpPost]

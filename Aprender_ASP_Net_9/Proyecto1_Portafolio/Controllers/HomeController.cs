@@ -13,6 +13,9 @@ namespace Proyecto1_Portafolio.Controllers
         public HomeController(ILogger<HomeController> logger)
         {
             _logger = logger;
+            IConfiguration configuration = new ConfigurationBuilder()
+                .AddJsonFile("appsettings.Development.json")
+                .Build();
         }
 
         public IActionResult Index()
@@ -34,12 +37,32 @@ namespace Proyecto1_Portafolio.Controllers
 
         public IActionResult Index1()
         {
-            var ProyectosLista = ObtenerProyectos().Take(2).ToList;
-            var Modelo = new HomeIndexViewModel
+            //var ProyectosLista = ObtenerProyectos().Take(2).ToList;
+            //var Modelo = new HomeIndexViewModel
+            //{
+            //   // Proyectos = ProyectosLista
+            //};
+
+            var apellidos = HttpContext.RequestServices.GetService<IConfiguration>().GetValue<string>("Nombres_Apellidos");
+
+            var Ver_1 = new HomeIndexViewModel()
             {
-               // Proyectos = ProyectosLista
+                Apellidos = apellidos
             };
-            return View();
+
+
+            _logger.LogTrace("Mensaje de Trace");
+            _logger.LogDebug("Mensaje de Debug");
+            _logger.LogInformation("Mensaje de Información");
+            _logger.LogWarning("Mensaje de Advertencia");
+            _logger.LogError("Mensaje de Error");
+            _logger.LogCritical("Mensaje Crítico : " + apellidos);
+            
+
+
+
+
+            return View(Ver_1);
         }
 
 
@@ -87,7 +110,30 @@ namespace Proyecto1_Portafolio.Controllers
             return proyectos;
         }   
 
+        public IActionResult Contacto()
+        {
+            return View();
 
+        }
+
+        [HttpPost]
+        public IActionResult Contacto(ContactoViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                // Aquí puedes procesar los datos del formulario, como enviarlos por correo electrónico o guardarlos en una base de datos.
+                // Por simplicidad, vamos a redirigir a una página de confirmación.
+                return RedirectToAction("Confirmacion");
+            }
+            // Si el modelo no es válido, volvemos a mostrar el formulario con los errores de validación.
+            return View(model);
+        }
+
+
+        public IActionResult Confirmacion()
+        {
+            return View();
+        }
 
 
     }

@@ -1,0 +1,32 @@
+﻿<h1>Contacto</h1>
+
+
+<form class="bg-info g-3" asp-controller="Home" asp-action="Contacto" method="post">
+
+    <div class="row align-content-center">
+        <div class="col-3 mb-3">
+            <label for="Nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="Nombre" name="Nombre"  placeholder="su nombre">
+        </div>
+
+        <div class="col-3 mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="email" name="Email" placeholder="su correo">
+        </div>
+
+
+    </div>
+    <div class="row align-content-center">
+        <div class="col-3 mb-3">
+            <label for="mensaje" class="form-label">Mensaje</label>
+            <textarea class="form-control" id="mensaje" name="Mensaje" rows="3"></textarea>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary mb-3">Enviar</button>
+        </div>
+    </div>
+
+</form>

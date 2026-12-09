@@ -1,0 +1,48 @@
+﻿@model TiposCuentas
+@{
+    ViewData["Title"] = "Crear Tipo de Cuenta";
+}
+
+<style>
+    .card{
+        background-color: #e8cbae;
+        border-radius:10px;
+    }
+
+    .Fondo_form{
+        background-color: #e8cbae;
+        border-radius: 10px;
+    }
+
+
+</style>
+
+
+<h1>Crear Tipo de Cuenta</h1>
+
+<h3>Formulario de tipo cuenta</h3>
+<h3>​</h3>
+
+<div class="row">
+    <div class="col-4">
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <h5 class="card-title text-dark">Cuenta Ahorros</h5>
+                <p class="card-text">Una cuenta de ahorro es un producto financiero en el que puedes almacenar tu dinero de manera segura. Además, te permite hacer operaciones esenciales, cómo transferencias bancarias, depósito de dinero, entre otras.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 Fondo_form">
+        <h4 class="text-center">Registre su solicitud de tarjeta</h4>
+        <form asp-controller="TiposCuentas" asp-action="Crear" method="post">
+            <div class="mb-3 m-4">
+                <label for="Nombre" class="form-label"></label>
+                <input type="text" class="form-control text-uppercase" id="Nombre" name="Nombre" aria-describedby="Nombre">
+            </div>
+            <button type="submit" class="btn btn-primary m-4 text-center">Enviar</button>
+        </form>
+
+    </div>
+
+</div>
+

@@ -24,7 +24,10 @@ namespace ManejoPresupuesto.Models
         [Range(minimum:18, maximum:100, ErrorMessage = "{0} Minima {1}, maxima {2}")]
         [Required(ErrorMessage = "{0} es obligatorio")]
         public int Edad { get; set; }
+
+
         [Required(ErrorMessage = "{0} es obligatorio")]
+        [Url(ErrorMessage ="{0} No es valida")]
         public string URL { get; set; }
 
         [CreditCard(ErrorMessage ="No es el numero correcto")]

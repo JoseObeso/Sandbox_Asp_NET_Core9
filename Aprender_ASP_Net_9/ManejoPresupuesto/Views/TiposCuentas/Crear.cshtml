@@ -16,10 +16,7 @@
 
 
 <h1>Crear Tipo de Cuenta</h1>
-
 <h3>Formulario de tipo cuenta</h3>
-
-
 <div class="row">
     <div class="col-4">
         <div class="card" style="width: 18rem;">
@@ -31,25 +28,19 @@
     </div>
     <div class="col-6 Fondo_form">
         <h4 class="text-center">Registre su solicitud de tarjeta</h4>
-       
         <form asp-controller="TiposCuentas" asp-action="Crear" method="post">
             <div class="mb-3 m-4">
                 <label asp-for="Nombre" class="form-label"></label>
                 <input type="text" class="form-control" asp-for="Nombre">
                 <span asp-validation-for="Nombre" class="text-danger"></span>
             </div>
-
             <button type="submit" class="btn btn-primary m-4 text-center">Enviar</button>
-           
         </form>
-
     </div>
-
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
-    
 }
 
 @* 

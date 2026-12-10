@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using ManejoPresupuesto.Models;
+using ManejoPresupuesto.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 
@@ -7,54 +8,83 @@ namespace ManejoPresupuesto.Controllers
 {
     public class TiposCuentasController : Controller
     {
+        private IRepositorioTiposCuentas repositorioTiposCuentas;
 
-        private readonly string ConexionSQL;
+        //private readonly string ConexionSQL;
+        //private List<dynamic> QueryList;
 
 
-        public TiposCuentasController(IConfiguration configuration)
+        //public TiposCuentasController(IConfiguration configuration)
+        //{
+
+        //    ConexionSQL = configuration.GetConnectionString("DefaultConnectionServer95");
+
+
+        //}
+
+        //public IActionResult Index()
+        //{
+
+
+
+        //    using (var Conexion = new SqlConnection(ConexionSQL))
+        //    {
+        //        QueryList = Conexion.Query("Select Id, Nombre from TiposCuentas").ToList();
+
+        //    }
+
+        //    return View(QueryList);
+        //}
+
+
+
+        public TiposCuentasController(IRepositorioTiposCuentas repositorioTiposCuentas)
         {
-
-            ConexionSQL = configuration.GetConnectionString("DefaultConnection");
-
-
+            this.repositorioTiposCuentas = repositorioTiposCuentas;
         }
+
+
 
         public IActionResult Index()
         {
-
-            
-            using (var Conexion = new SqlConnection(ConexionSQL))
-            {
-                var query  = Conexion.Query("Select 1").FirstOrDefault();
-
-            }
-
             return View();
         }
 
-        public IActionResult Crear()
-        {
-            var Modelo = new TiposCuentas
-            {
-                Edad = 18
-            };
 
-
-            return View(Modelo);
-        }
-
-        [HttpPost]
-        public IActionResult Crear(TiposCuentas tiposCuentas)
+        public async Task<IActionResult> Crear(TiposCuentas tipos)
         {
 
             if (!ModelState.IsValid)
             {
-                return View(tiposCuentas);
+                // return View();
+                tipos.Nombre = "Alicia";
+                await repositorioTiposCuentas.Crear(tipos);
             }
-
             return View();
         }
 
+
+
+
+
+
+        [HttpPost]
+        public async Task<IActionResult> Crear(TiposCuentas tiposCuentas)
+        {
+
+            //var Modelo = new TiposCuentas
+            //{
+            //    Edad = 18
+            //};
+            //return View(Modelo);
+            if (!ModelState.IsValid)
+            {
+                return View(tiposCuentas);
+            }
+            return View();
+        }
+
+        
 
 
     }

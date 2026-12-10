@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using ManejoPresupuesto.Validaciones;
+using System.ComponentModel.DataAnnotations;
 
 namespace ManejoPresupuesto.Models
 {
@@ -12,6 +13,7 @@ namespace ManejoPresupuesto.Models
         [Display(Name = "Nombre del Tipo de Cuenta")]
         [StringLength(maximumLength: 50, MinimumLength = 3, ErrorMessage = "El nombre {0} no puede tener más de {1} caracteres y menos de {2}")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "El nombre solo puede contener letras y espacios")]
+        [PrimeraLetraMayuscula]
         public string Nombre { get; set; }
         public int UsuarioID { get; set; }
         public int Orden { get; set; }

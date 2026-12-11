@@ -57,7 +57,7 @@ namespace ManejoPresupuesto.Controllers
             if (!ModelState.IsValid)
             {
                 // return View();
-                tipos.Nombre = "Alicia";
+                tipos.Nombre = "Patricia Carrascal";
                 await repositorioTiposCuentas.Crear(tipos);
             }
             return View();
@@ -68,21 +68,21 @@ namespace ManejoPresupuesto.Controllers
 
 
 
-        [HttpPost]
-        public async Task<IActionResult> Crear(TiposCuentas tiposCuentas)
-        {
+        //[HttpPost]
+        //public async Task<IActionResult> Crear(TiposCuentas tiposCuentas)
+        //{
 
-            //var Modelo = new TiposCuentas
-            //{
-            //    Edad = 18
-            //};
-            //return View(Modelo);
-            if (!ModelState.IsValid)
-            {
-                return View(tiposCuentas);
-            }
-            return View();
-        }
+        //    //var Modelo = new TiposCuentas
+        //    //{
+        //    //    Edad = 18
+        //    //};
+        //    //return View(Modelo);
+        //    if (!ModelState.IsValid)
+        //    {
+        //        return View(tiposCuentas);
+        //    }
+        //    return View();
+        //}
 
         
 

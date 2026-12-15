@@ -19,7 +19,6 @@
         </tr>
     </thead>
     <tbody id="Reordenable">
-
         @foreach (var item in Model)
         {
             <tr>
@@ -39,7 +38,6 @@
 
 @section Scripts {
     <script>
-
         const urlOrdenar = '@Url.Action("Ordenar")';
 
         $(function(){
@@ -69,15 +67,8 @@
                         'Content-Type':'application/json'
                     }
                 });
-
             }
-
-
-
-
         });
-        
-
     </script>
 
 

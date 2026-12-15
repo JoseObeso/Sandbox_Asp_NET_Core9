@@ -23,7 +23,7 @@ namespace ManejoPresupuesto.Servicios
         private readonly string coneccionString;
         public RepositorioTiposCuentas(IConfiguration configuration)
         {
-            coneccionString = configuration.GetConnectionString("DefaultConnection");
+            coneccionString = configuration.GetConnectionString("DefaultConnectionServer95");
         }
 
         public async Task Crear(TiposCuentas tiposCuentas)

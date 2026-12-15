@@ -1,0 +1,49 @@
+﻿@using ManejoPresupuesto.Controllers
+@model TiposCuentas
+
+
+@{
+    ViewData["Title"] = "BorrarTipo de Cuenta";
+}
+
+<h2>Editar Tipo de Cuenta : @Model.Nombre </h2>
+
+
+<h1>Editar Tipo de Cuenta</h1>
+<h3>Formulario de tipo cuenta</h3>
+<div class="row">
+    <div class="col-4">
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <h5 class="card-title text-dark">Cuenta Ahorros</h5>
+                <p class="card-text">Una cuenta de ahorro es un producto financiero en el que puedes almacenar tu dinero de manera segura. Además, te permite hacer operaciones esenciales, cómo transferencias bancarias, depósito de dinero, entre otras.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 Fondo_form">
+        <h4 class="text-center">Registre su solicitud de tarjeta</h4>
+        <form asp-controller="TiposCuentas" asp-action="Borrar" method="post">
+            <input type="hidden" class="form-control" asp-for=@Model.Id>
+
+            <div class="mb-3 m-4">
+                <label asp-for="Nombre" class="form-label"></label>
+                <input type="text" class="form-control" asp-for=@Model.Nombre" disabled>
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary m-4 text-center">Enviar</button>
+            <a asp-action="Index" class="btn btn-primary mb-3">Cancelar</a>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+
+
+
+
+

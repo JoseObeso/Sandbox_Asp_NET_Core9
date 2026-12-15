@@ -157,24 +157,14 @@ namespace ManejoPresupuesto.Controllers
         [HttpGet]
         public async Task<IActionResult> Borrar(int Id)
         {
-
             var tipocuenta = new TiposCuentas();
-
-
             if (tipocuenta is null)
-
             {
                 return RedirectToAction("Index");
-
-
             }
-
             tipocuenta.Nombre = await repositorioTiposCuentas.ObtenerDatos(Id);
-
             return View(tipocuenta);
         }
-
-
 
         [HttpPost]
         public async Task<IActionResult> Borrar(TiposCuentas tiposCuentas)
@@ -187,19 +177,10 @@ namespace ManejoPresupuesto.Controllers
             return RedirectToAction("Index");
         }
 
-
         public  async Task<IActionResult> Ordenar([FromBody] int[] Ids)
         {
             return Ok();
         }
-
-
-
-
-
-
-
-
 
     }
 }

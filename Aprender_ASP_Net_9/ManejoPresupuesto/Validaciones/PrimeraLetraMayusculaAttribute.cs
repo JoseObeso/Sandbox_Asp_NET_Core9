@@ -19,17 +19,7 @@ namespace ManejoPresupuesto.Validaciones
             {
                 return new ValidationResult("La Primera letra debe er mayuscula");
             }
-
             return ValidationResult.Success;
-
-
-
         }
-
-
-
-
-
-
     }
 }

@@ -21,9 +21,24 @@ namespace ManejoPresupuesto.Servicios
     public class RepositorioTiposCuentas : IRepositorioTiposCuentas
     {
         private readonly string coneccionString;
+
+        private readonly string coneccionString2;
         public RepositorioTiposCuentas(IConfiguration configuration)
         {
             coneccionString = configuration.GetConnectionString("DefaultConnection");
+            using var Coneccion = new SqlConnection(coneccionString);
+            if (Coneccion == null)
+            {
+                coneccionString = configuration.GetConnectionString("DefaultConnection");
+            }
+            else
+            {
+                coneccionString = configuration.GetConnectionString("DefaultConnectionServer95");
+            }
+
+
+          
+
         }
 
         public async Task Crear(TiposCuentas tiposCuentas)

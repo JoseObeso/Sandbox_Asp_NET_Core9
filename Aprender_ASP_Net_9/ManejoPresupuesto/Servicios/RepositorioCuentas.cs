@@ -16,7 +16,19 @@ namespace ManejoPresupuesto.Servicios
 
         public RepositorioCuentas(IConfiguration configuration)
         {
-            coneccionString = configuration.GetConnectionString("DefaultConnection");
+
+
+
+            if (configuration.GetConnectionString("DefaultConnection")  == null)
+            {
+                coneccionString = configuration.GetConnectionString("DefaultConnectionServer95");
+
+            }
+            else
+            {
+                coneccionString = configuration.GetConnectionString("DefaultConnection");
+            }
+
         }
 
         public async Task Crear(Cuenta cuenta)

@@ -25,6 +25,13 @@ namespace ManejoPresupuesto.Models
         public string Descripcion { get; set; }
 
 
+    
+
+        public string TipoCuenta { get; set; }
+
+        public decimal BalanceTotal { get; set; } = 0;
+
+
 
 
 

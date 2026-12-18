@@ -2,6 +2,7 @@
 using ManejoPresupuesto.Servicios;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Text.RegularExpressions;
 
 
 
@@ -14,7 +15,7 @@ namespace ManejoPresupuesto.Controllers
 
         public CuentasController(IRepositorioTiposCuentas repositoriosTiposCuentas, IRepositorioCuentas repositorioCuentas)
         {
-                
+
             this.repositoriosTiposCuentas = repositoriosTiposCuentas;
             this.repositorioCuentas = repositorioCuentas;
 
@@ -38,7 +39,7 @@ namespace ManejoPresupuesto.Controllers
 
 
         [HttpPost]
-        public async Task<IActionResult>  Crear(CuentaCreacionViewModel cuenta)
+        public async Task<IActionResult> Crear(CuentaCreacionViewModel cuenta)
         {
 
 
@@ -58,12 +59,12 @@ namespace ManejoPresupuesto.Controllers
 
             await repositorioCuentas.Crear(cuenta);
             return RedirectToAction("Index");
-            
+
 
 
         }
 
-       private async Task<IEnumerable<SelectListItem>> ObtenerTiposCuentas()
+        private async Task<IEnumerable<SelectListItem>> ObtenerTiposCuentas()
         {
             var tiposcuentas = await repositoriosTiposCuentas.Obtener();
             var modelo = new CuentaCreacionViewModel
@@ -75,9 +76,15 @@ namespace ManejoPresupuesto.Controllers
         }
 
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            return View();
+           // var cuentasConTipoCuentas = await repositorioCuentas.Listar();
+
+        
+            
+            var modelo = await repositorioCuentas.Listar();
+
+            return View(modelo);
         }
 
     }

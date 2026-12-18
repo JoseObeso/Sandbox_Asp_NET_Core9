@@ -8,6 +8,8 @@ namespace ManejoPresupuesto.Servicios
     public interface IRepositorioCuentas
     {
         Task Crear(Cuenta cuenta);
+        Task<IEnumerable<Cuenta>> Listar();
+      //  Task<IEnumerable<Cuenta>> ListarTotal();
     }
 
     public class RepositorioCuentas : IRepositorioCuentas
@@ -38,6 +40,21 @@ namespace ManejoPresupuesto.Servicios
             cuenta.Id = id;
         }
 
+
+        public async Task<IEnumerable<Cuenta>> Listar()
+        {
+            using var conecction = new SqlConnection(coneccionString);
+            conecction.Open();
+            return await conecction.QueryAsync<Cuenta>(@"SELECT CUENTAS.Id, CUENTAS.Nombre, TC.Nombre as TipoCuenta, CUENTAS.Balance, Descripcion FROM CUENTAS INNER JOIN TIPOSCUENTAS TC ON TC.ID = CUENTAS.TIPOCUENTAID;");
+        }
+
+
+        //public async Task<IndiceCuentaViewModel> ListarTotal()
+        //{
+        //    using var conecction = new SqlConnection(coneccionString);
+        //    conecction.Open();
+        //    return await conecction.QueryFirstAsync<IndiceCuentaViewModel>(@" SELECT SUM(CUENTAS.Balance) as BalanceTotal FROM CUENTAS  INNER JOIN TIPOSCUENTAS TC  ON TC.ID = CUENTAS.TIPOCUENTAID;");
+        //}
 
 
 

@@ -1,12 +1,24 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using ManejoPresupuesto.Controllers
+@model IEnumerable<Cuenta>
+
 @{
+    ViewData["Title"] = "Listado Principal";
+    // Calcular el total de balances
+    var totalBalance = Model.Sum(x => x.Balance);
+    // formatear a dos decimales
+
+    string FormatearBalance(decimal Balance)
+    {
+        return Math.Abs(Balance).ToString("N");
+
+    }
+
+    
+
 }
 
 <h3>Banco Facil - Cuentas de Ahorros </h3>
 <h5 class="bg-info">Beneficios de separar tu gratificación en tu Cuenta Digital BCP</h5>
-
 
 <div class="row">
 
@@ -23,45 +35,45 @@
 
     </div>
 
-    <div class="col-xs-6 col-md-6 Fondo_form">
-        <table class="table mb-3">
+   
+    <div class="col-xs-12 col-md-10 Fondo_form">
+        <table class="table mb-3" width="100%">
             <thead class="bg-danger">
                 <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">Nombres</th>
-                    <th scope="col">Apellidos</th>
+                    <th scope="col">ID</th>
+                    <th scope="col" width="20%">Nombre</th>
+                    <th scope="col" width="20%">Tipo de Cuenta</th>
+                    <th scope="col" width="30%">Descripcion</th>
+                    <th scope="col" width="40%">Saldo</th>
+                   
                     
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <th scope="row">1</th>
-                    <td>Patricia</td>
-                    <td>cervantes</td>
-                     
-                </tr>
-                <tr>
-                    <th scope="row">2</th>
-                    <td>Patricia</td>
-                    <td>Carrascal</td>
-                    
-                </tr>
-                <tr>
-                    <th scope="row">3</th>
-                    <td>maria</td>
-                    <td>Alza</td>
 
-                    
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <th>@item.Id</th>
+                        <td>@item.Nombre</td>
+                        <td>@item.TipoCuenta</td>
+                        <td>@item.Descripcion</td>
+                        <td>S/. @FormatearBalance(@item.Balance)</td>
+                        
+                    </tr>
+                }
+
+                <tr class="Color_Total">
+                    <th colspan="3"></th>
+                    <td><strong>Total:</strong></td>
+                    <td>S/.@FormatearBalance(@totalBalance)</td>
                 </tr>
+
             </tbody>
         </table>
     </div>
 
-
-
-
 </div>
-
 
 <div class="row">
     <div class="col-4 m-5">
@@ -69,11 +81,7 @@
         <a class="btn btn-primary" asp-controller="Cuentas" asp-action="Crear">Crear Cuentas</a>
 
     </div>
-
-
 </div>
-
-
 
 <h4> Ejemplos de botones</h4>
 <div class="row">
@@ -91,6 +99,4 @@
         <button type="button" class="btn btn-link">Link</button>
 
     </div>
-
-
 </div>

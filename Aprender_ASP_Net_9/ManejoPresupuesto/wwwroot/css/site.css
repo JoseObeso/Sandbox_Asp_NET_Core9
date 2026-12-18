@@ -35,3 +35,16 @@ body {
     cursor : move;
 }
 
+
+ 
+.card {
+    background-color: cornflowerblue;
+    border-radius: 10px;
+}
+
+.Fondo_form {
+    background-color: lightskyblue;
+    border-radius: 10px;
+}
+
+ 

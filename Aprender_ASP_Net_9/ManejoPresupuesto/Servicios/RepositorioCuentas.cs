@@ -16,17 +16,15 @@ namespace ManejoPresupuesto.Servicios
 
         public RepositorioCuentas(IConfiguration configuration)
         {
-
-
-
-            if (configuration.GetConnectionString("DefaultConnection")  == null)
+            try
             {
-                coneccionString = configuration.GetConnectionString("DefaultConnectionServer95");
-
-            }
-            else
-            {
+                using var Coneccion = new SqlConnection(configuration.GetConnectionString("DefaultConnection"));
                 coneccionString = configuration.GetConnectionString("DefaultConnection");
+            }
+            catch (Exception)
+            {
+                using var Coneccion = new SqlConnection(configuration.GetConnectionString("DefaultConnectionServer95"));
+                coneccionString = configuration.GetConnectionString("DefaultConnectionServer95");
             }
 
         }

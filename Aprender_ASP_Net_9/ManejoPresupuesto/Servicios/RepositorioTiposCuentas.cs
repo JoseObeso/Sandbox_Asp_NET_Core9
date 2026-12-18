@@ -22,23 +22,18 @@ namespace ManejoPresupuesto.Servicios
     {
         private readonly string coneccionString;
 
-        private readonly string coneccionString2;
         public RepositorioTiposCuentas(IConfiguration configuration)
         {
-            coneccionString = configuration.GetConnectionString("DefaultConnection");
-            using var Coneccion = new SqlConnection(coneccionString);
-            if (Coneccion == null)
+            try
             {
+                using var Coneccion = new SqlConnection(configuration.GetConnectionString("DefaultConnection"));
                 coneccionString = configuration.GetConnectionString("DefaultConnection");
             }
-            else
+            catch (Exception)
             {
+                using var Coneccion = new SqlConnection(configuration.GetConnectionString("DefaultConnectionServer95"));
                 coneccionString = configuration.GetConnectionString("DefaultConnectionServer95");
             }
-
-
-          
-
         }
 
         public async Task Crear(TiposCuentas tiposCuentas)

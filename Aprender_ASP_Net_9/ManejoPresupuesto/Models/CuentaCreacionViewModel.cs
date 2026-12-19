@@ -6,13 +6,5 @@ namespace ManejoPresupuesto.Models
     {
         public IEnumerable<SelectListItem> TiposCuentas { get; set; }
 
-
-
-
-
-
-
-
-
     }
 }

@@ -37,68 +37,70 @@
 
 
     <div class="col-xs-12 col-md-10 Fondo_form">
-        <table class="table mb-3" width="100%">
-            <thead class="bg-danger">
-                <tr>
-                    <th scope="col">ID</th>
-                    <th scope="col" width="20%">Nombre</th>
-                    <th scope="col" width="20%">Tipo de Cuenta</th>
-                    <th scope="col" width="30%">Descripcion</th>
-                    <th scope="col" width="25%" align="right">Saldo</th>
-                    <th scope="col" width="10%">Operacion</th>
-                    <th scope="col" width="10%"></th>
-                    
-
-
-                </tr>
-            </thead>
-            <tbody>
-
-                @foreach (var item in Model)
-                {
+         
+            <table class="table mb-3" width="100%">
+                <thead class="bg-danger">
                     <tr>
-                        <th>@item.Id</th>
-                        <td>@item.Nombre</td>
-                        <td>@item.TipoCuenta</td>
-                        <td>@item.Descripcion</td>
-                        <td>@FormatearBalance(@item.Balance)</td>
-                        <td>
-                            <button type="button" class="btn btn-warning">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-menu-app" viewBox="0 0 16 16">
-                                    <path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h2A1.5 1.5 0 0 1 5 1.5v2A1.5 1.5 0 0 1 3.5 5h-2A1.5 1.5 0 0 1 0 3.5zM1.5 1a.5.5 0 0 0-.5.5v2a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5zM0 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm1 3v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2zm14-1V8a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v2zM2 8.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5" />
-                                </svg> Modificar
-                            </button>
-                        </td>
-
-                        <td>
-                            <a class="btn btn-danger">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
-                                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
-                                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
-                                </svg> Borrar
-                            </a>
-                        </td>
-
+                        <th scope="col">ID</th>
+                        <th scope="col" width="20%">Nombre</th>
+                        <th scope="col" width="20%">Tipo de Cuenta</th>
+                        <th scope="col" width="30%">Descripcion</th>
+                        <th scope="col" width="25%" align="right">Saldo</th>
+                        <th scope="col" width="10%">Operacion</th>
+                        <th scope="col" width="10%"></th>
 
 
 
                     </tr>
-                }
+                </thead>
+                <tbody>
 
-                <tr class="Color_Total">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <th>@item.Id</th>
+                            <td>@item.Nombre</td>
+                            <td>@item.TipoCuenta</td>
+                            <td>@item.Descripcion</td>
+                            <td>@FormatearBalance(@item.Balance)</td>
+                            <td>
+                                <a class="btn btn-warning" asp-action="Editar" asp-controller="Cuentas" asp-route-Id="@item.Id">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-menu-app" viewBox="0 0 16 16">
+                                        <path d="M0 1.5A1.5 1.5 0 0 1 1.5 0h2A1.5 1.5 0 0 1 5 1.5v2A1.5 1.5 0 0 1 3.5 5h-2A1.5 1.5 0 0 1 0 3.5zM1.5 1a.5.5 0 0 0-.5.5v2a.5.5 0 0 0 .5.5h2a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5zM0 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm1 3v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2zm14-1V8a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v2zM2 8.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5m0 4a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5" />
+                                    </svg> Editar
+                                </a>
+                            </td>
+
+                            <td>
+                                <a class="btn btn-danger" asp-controller="Cuentas" asp-action="Borrar" asp-route-Id="@item.Id">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16">
+                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                        <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
+                                    </svg> Borrar
+                                </a>
+                            </td>
 
 
 
 
-                    <th colspan="3"></th>
-                    <td><strong>Total:</strong></td>
-                    <td>@FormatearBalance(@totalBalance)</td>
-                    <td></td>
-                    <td></td>
-                </tr>
+                        </tr>
+                    }
 
-            </tbody>
-        </table>
+                    <tr class="Color_Total">
+
+
+
+
+                        <th colspan="3"></th>
+                        <td><strong>Total:</strong></td>
+                        <td>@FormatearBalance(@totalBalance)</td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+            </table>
+        
     </div>
 
 </div>

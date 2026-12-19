@@ -8,7 +8,7 @@ namespace ManejoPresupuesto.Servicios
 
     public interface IRepositorioTiposCuentas
     {
-        Task<IEnumerable<TiposCuentas>> Actualizar(TiposCuentas tiposCuentas);
+        Task Actualizar(TiposCuentas tiposCuentas);
         Task<int> Borrar(int Id);
         Task Crear(TiposCuentas tiposCuentas);
         Task<bool> Existe(string Nombre);
@@ -72,13 +72,23 @@ namespace ManejoPresupuesto.Servicios
 
 
 
-        public async Task<IEnumerable<TiposCuentas>> Actualizar(TiposCuentas tiposCuentas)
+
+        public async Task Actualizar(TiposCuentas tiposCuentas)
         {
             using var conecction = new SqlConnection(coneccionString);
             conecction.Open();
-            return await conecction.QueryAsync<TiposCuentas>(@"update TiposCuentas set Nombre = @Nombre where Id = @Id", tiposCuentas);
+            await conecction.ExecuteAsync(@"update TiposCuentas set Nombre = @Nombre where Id = @Id", tiposCuentas);
 
         }
+
+
+
+
+
+
+
+
+
 
         public async Task<int> Borrar(int Id)
         {

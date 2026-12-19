@@ -7,6 +7,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddTransient<IRepositorioTiposCuentas, RepositorioTiposCuentas>();
 builder.Services.AddTransient<IRepositorioCuentas, RepositorioCuentas>();
 builder.Services.AddAutoMapper(typeof(Program));
+builder.Services.AddTransient<Irepositoriocategorias, RepositorioCategorias>();
 
 
 

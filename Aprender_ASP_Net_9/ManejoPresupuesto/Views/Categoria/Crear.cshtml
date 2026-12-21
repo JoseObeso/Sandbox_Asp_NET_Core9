@@ -1,0 +1,100 @@
+﻿@using ManejoPresupuesto.Models
+@model Categoria
+
+
+<partial name="_cabecera" />
+<main class="container pb-5" id="inicio">
+    <header class="intro text-center">
+        <p class="eyebrow mb-2">Registra tu Categoria</p>
+        <p class="lead text-secondary mx-auto mb-0" style="max-width: 650px">Completa el Registro de Datos</p>
+    </header>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <section class="card form-card" aria-labelledby="form-title">
+                <div class="card-body">
+                    <h2 class="visually-hidden" id="form-title">Solicitud de información</h2>
+                    <form asp-controller="Categoria" asp-action="Crear" method="post" class="needs-validation" id="applicationForm">
+                        <fieldset>
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <h3 class="section-heading mb-3">Información de Categoria</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Nombre" class="form-label"></label>
+                                    <input type="text" class="form-control" asp-for="Nombre">
+                                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                </div>
+                                <div class="col-md-6">
+                                </div>
+                                <div class="col-md-6">
+                                </div>
+
+
+                            </div>
+
+                            <hr class="my-4">
+                            <h3 class="section-heading mb-3">Detalles de tu solicitud</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="TipoOperacionId" class="form-label"></label>
+                                    <select asp-for="TipoOperacionId" asp-items="Html.GetEnumSelectList<TipoOperacion>()" class="form-select"></select>
+                                    <span asp-validation-for="TipoOperacionId" class="text-danger"></span>
+ 
+
+
+
+                                </div>
+                                <div class="col-md-6">
+                                    
+                                </div>
+                                <div class="col-12">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="form-check mt-4 mb-4">
+                               
+                            </div>
+                            <div class="d-grid d-sm-flex justify-content-sm-end">
+                                <button class="btn btn-primary btn-lg px-4" type="submit">Enviar solicitud</button>
+                            </div>
+                            <div class="alert alert-success mt-4 mb-0 d-none" id="successMessage" role="status" aria-live="polite">¡Gracias! Tu formulario se ha validado correctamente.</div>
+
+                        </fieldset>
+
+                    </form>
+
+
+
+
+                </div>
+            </section>
+            <p class="text-center text-secondary small mt-3">Tus datos se tratarán de forma confidencial.</p>
+        </div>
+    </div>
+</main>
+
+
+<script>
+    (() => {
+        const form = document.getElementById('applicationForm');
+        const successMessage = document.getElementById('successMessage');
+        document.getElementById('year').textContent = new Date().getFullYear();
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            form.classList.add('was-validated');
+            if (form.checkValidity()) {
+                successMessage.classList.remove('d-none');
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                successMessage.classList.add('d-none');
+            }
+        });
+    })();
+</script>
+
+

@@ -1,24 +1,100 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿<partial name="_cabecera" />
 
 
-<partial name="_banner" />
+<div class="table-responsive">
+    <table class="table fancy-table align-middle" id="teamTable">
+        <thead>
+            <tr>
+                <th data-sort="name">Miembro <i class="bi bi-chevron-expand sort-icon"></i></th>
+                <th data-sort="role">Rol <i class="bi bi-chevron-expand sort-icon"></i></th>
+                <th data-sort="status">Estado <i class="bi bi-chevron-expand sort-icon"></i></th>
+                <th data-sort="date">Último acceso <i class="bi bi-chevron-expand sort-icon"></i></th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- <tr> -->
+        <td data-name="Sofía Martínez">
+            <div class="d-flex align-items-center gap-3">
+                <img class="avatar" src="https://i.pravatar.cc/80?img=47" alt="Sofía Martínez">
+                <div><div class="person-name">Sofía Martínez</div><div class="person-email">sofia@ejemplo.com</div></div>
+            </div>
+        </td>
+        <td data-role="Diseño"><span class="role-pill"><i class="bi bi-palette-fill"></i>Diseño</span></td>
+        <td data-status="Activo"><span class="status-pill status-active">Activo</span></td>
+        <td data-date="2025-06-18">Hoy, 09:42</td>
+        <td class="text-end"><button class="action-btn" title="Editar"><i class="bi bi-pencil"></i></button><button class="action-btn" title="Más opciones"><i class="bi bi-three-dots"></i></button></td>
+        </tr>
+        <tr>
+            <td data-name="Mateo González">
+                <div class="d-flex align-items-center gap-3">
+                    <img class="avatar" src="https://i.pravatar.cc/80?img=12" alt="Mateo González">
+                    <div><div class="person-name">Mateo González</div><div class="person-email">mateo@ejemplo.com</div></div>
+                </div>
+            </td>
+            <td data-role="Desarrollo"><span class="role-pill"><i class="bi bi-code-slash"></i>Desarrollo</span></td>
+            <td data-status="Activo"><span class="status-pill status-active">Activo</span></td>
+            <td data-date="2025-06-17">Ayer, 18:20</td>
+            <td class="text-end"><button class="action-btn" title="Editar"><i class="bi bi-pencil"></i></button><button class="action-btn" title="Más opciones"><i class="bi bi-three-dots"></i></button></td>
+        </tr>
+        <tr>
+            <td data-name="Valentina Ruiz">
+                <div class="d-flex align-items-center gap-3">
+                    <img class="avatar" src="https://i.pravatar.cc/80?img=32" alt="Valentina Ruiz">
+                    <div><div class="person-name">Valentina Ruiz</div><div class="person-email">valentina@ejemplo.com</div></div>
+                </div>
+            </td>
+            <td data-role="Marketing"><span class="role-pill"><i class="bi bi-megaphone-fill"></i>Marketing</span></td>
+            <td data-status="Pendiente"><span class="status-pill status-pending">Pendiente</span></td>
+            <td data-date="2025-06-15">15 Jun, 11:05</td>
+            <td class="text-end"><button class="action-btn" title="Editar"><i class="bi bi-pencil"></i></button><button class="action-btn" title="Más opciones"><i class="bi bi-three-dots"></i></button></td>
+        </tr>
+        <tr>
+            <td data-name="Daniel Torres">
+                <div class="d-flex align-items-center gap-3">
+                    <img class="avatar" src="https://i.pravatar.cc/80?img=11" alt="Daniel Torres">
+                    <div><div class="person-name">Daniel Torres</div><div class="person-email">daniel@ejemplo.com</div></div>
+                </div>
+            </td>
+            <td data-role="Administración"><span class="role-pill"><i class="bi bi-shield-check"></i>Administración</span></td>
+            <td data-status="Inactivo"><span class="status-pill status-inactive">Inactivo</span></td>
+            <td data-date="2025-05-28">28 May, 16:30</td>
+            <td class="text-end"><button class="action-btn" title="Editar"><i class="bi bi-pencil"></i></button><button class="action-btn" title="Más opciones"><i class="bi bi-three-dots"></i></button></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 
+<script>
+    const table = document.getElementById('teamTable');
+    const search = document.getElementById('tableSearch');
 
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      table.querySelectorAll('tbody tr').forEach(row => {
+        row.hidden = !row.textContent.toLowerCase().includes(query);
+      });
+    });
 
-<h3>Bienvenidos Categorias</h3>
+    table.querySelectorAll('thead th[data-sort]').forEach(header => {
+      header.addEventListener('click', () => {
+        const key = header.dataset.sort;
+        const tbody = table.querySelector('tbody');
+        const rows = [...tbody.querySelectorAll('tr')];
+        const ascending = header.dataset.direction !== 'asc';
 
-<form>
-    <div class="mb-3">
-        <label for="email" class="form-label">Correo electrónico</label>
-        <input type="email" class="form-control" id="email" placeholder="nombre@ejemplo.com">
-    </div>
-    <div class="mb-3">
-        <label for="password" class="form-label">Contraseña</label>
-        <input type="password" class="form-control" id="password" placeholder="Contraseña">
-    </div>
-    <button type="submit" class="btn btn-primary">Enviar</button>
-</form>
+        table.querySelectorAll('thead th').forEach(th => delete th.dataset.direction);
+        header.dataset.direction = ascending ? 'asc' : 'desc';
+
+        rows.sort((a, b) => {
+          const aCell = a.querySelector(`[data-${key}]`);
+          const bCell = b.querySelector(`[data-${key}]`);
+          const aValue = aCell?.dataset[key] || '';
+          const bValue = bCell?.dataset[key] || '';
+          return ascending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+      });
+    });
+</script>

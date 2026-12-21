@@ -1,0 +1,106 @@
+﻿<partial name="_cabecera" />
+<main class="container pb-5" id="inicio">
+	<header class="intro text-center">
+		<p class="eyebrow mb-2">Registra tu Categoria</p>
+		<p class="lead text-secondary mx-auto mb-0" style="max-width: 650px">Completa el Registro de Datos</p>
+	</header>
+
+	<div class="row justify-content-center">
+		<div class="col-lg-9 col-xl-8">
+			<section class="card form-card" aria-labelledby="form-title">
+				<div class="card-body">
+					<h2 class="visually-hidden" id="form-title">Solicitud de información</h2>
+					<form id="applicationForm" class="needs-validation" novalidate>
+						<h3 class="section-heading mb-3">Información personal</h3>
+						<div class="row g-3">
+							<div class="col-md-6">
+								<label class="form-label" for="nombre">Nombre</label>
+								<input class="form-control" id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre" required>
+								<div class="invalid-feedback">Escribe tu nombre.</div>
+							</div>
+							<div class="col-md-6">
+								<label class="form-label" for="apellido">Apellido</label>
+								<input class="form-control" id="apellido" name="apellido" type="text" autocomplete="family-name" placeholder="Tu apellido" required>
+								<div class="invalid-feedback">Escribe tu apellido.</div>
+							</div>
+							<div class="col-md-6">
+								<label class="form-label" for="email">Correo electrónico</label>
+								<input class="form-control" id="email" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required>
+								<div class="invalid-feedback">Introduce un correo válido.</div>
+							</div>
+							<div class="col-md-6">
+								<label class="form-label" for="telefono">Teléfono <span class="text-secondary fw-normal">(opcional)</span></label>
+								<input class="form-control" id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+34 600 000 000">
+							</div>
+						</div>
+
+						<hr class="my-4">
+						<h3 class="section-heading mb-3">Detalles de tu solicitud</h3>
+						<div class="row g-3">
+							<div class="col-md-6">
+								<label class="form-label" for="servicio">¿Qué necesitas?</label>
+								<select class="form-select" id="servicio" name="servicio" required>
+									<option value="" selected disabled>Selecciona una opción</option>
+									<option value="web">Diseño web</option>
+									<option value="app">Desarrollo de aplicación</option>
+									<option value="consultoria">Consultoría</option>
+									<option value="otro">Otro</option>
+								</select>
+								<div class="invalid-feedback">Selecciona una opción.</div>
+							</div>
+							<div class="col-md-6">
+								<label class="form-label" for="presupuesto">Presupuesto estimado</label>
+								<select class="form-select" id="presupuesto" name="presupuesto" required>
+									<option value="" selected disabled>Selecciona un rango</option>
+									<option>Menos de 1.000 €</option>
+									<option>1.000 € – 5.000 €</option>
+									<option>5.000 € – 10.000 €</option>
+									<option>Más de 10.000 €</option>
+									<option>Aún no lo sé</option>
+								</select>
+								<div class="invalid-feedback">Selecciona un rango.</div>
+							</div>
+							<div class="col-12">
+								<label class="form-label" for="mensaje">Cuéntanos un poco más</label>
+								<textarea class="form-control" id="mensaje" name="mensaje" placeholder="Objetivos, plazos o cualquier detalle importante..." required></textarea>
+								<div class="invalid-feedback">Añade una breve descripción.</div>
+							</div>
+						</div>
+
+						<div class="form-check mt-4 mb-4">
+							<input class="form-check-input" type="checkbox" id="privacidad" required>
+							<label class="form-check-label" for="privacidad">Acepto que se utilicen mis datos para responder a esta solicitud.</label>
+							<div class="invalid-feedback">Debes aceptar para continuar.</div>
+						</div>
+						<div class="d-grid d-sm-flex justify-content-sm-end">
+							<button class="btn btn-primary btn-lg px-4" type="submit">Enviar solicitud</button>
+						</div>
+						<div class="alert alert-success mt-4 mb-0 d-none" id="successMessage" role="status" aria-live="polite">¡Gracias! Tu formulario se ha validado correctamente.</div>
+					</form>
+				</div>
+			</section>
+			<p class="text-center text-secondary small mt-3">Tus datos se tratarán de forma confidencial.</p>
+		</div>
+	</div>
+</main>
+
+
+<script>
+	(() => {
+		const form = document.getElementById('applicationForm');
+		const successMessage = document.getElementById('successMessage');
+		document.getElementById('year').textContent = new Date().getFullYear();
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			form.classList.add('was-validated');
+			if (form.checkValidity()) {
+				successMessage.classList.remove('d-none');
+				successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+			} else {
+				successMessage.classList.add('d-none');
+			}
+		});
+	})();
+</script>
+

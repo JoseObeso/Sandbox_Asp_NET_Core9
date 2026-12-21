@@ -1,0 +1,209 @@
+﻿:root {
+    --ink: #1f2940;
+    --muted: #7a8397;
+    --accent: #6c63ff;
+    --surface: rgba(255, 255, 255, 0.92);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at 12% 20%, rgba(108, 99, 255, .14), transparent 24rem), radial-gradient(circle at 88% 82%, rgba(52, 211, 153, .12), transparent 22rem), #f4f6fb;
+}
+
+.page-shell {
+    max-width: 1180px;
+}
+
+.table-card {
+    border: 1px solid rgba(31, 41, 64, .07);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 20px 55px rgba(31, 41, 64, .10);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+.table-card-header {
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.search-box {
+    max-width: 280px;
+}
+
+    .search-box .input-group-text,
+    .search-box .form-control {
+        height: 42px;
+        border-color: #e7eaf1;
+        background: #f8f9fc;
+    }
+
+    .search-box .input-group-text {
+        border-right: 0;
+        border-radius: 12px 0 0 12px;
+        color: #9aa2b5;
+    }
+
+    .search-box .form-control {
+        border-left: 0;
+        border-radius: 0 12px 12px 0;
+        box-shadow: none;
+        color: var(--ink);
+    }
+
+        .search-box .form-control:focus {
+            background: #fff;
+        }
+
+.fancy-table {
+    margin: 0;
+}
+
+    .fancy-table thead th {
+        padding: 15px 18px;
+        border: 0;
+        color: #929aac;
+        background: #fafbfe;
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        cursor: pointer;
+        user-select: none;
+    }
+
+        .fancy-table thead th:first-child {
+            padding-left: 24px;
+        }
+
+    .fancy-table tbody td {
+        padding: 17px 18px;
+        border-color: #edf0f5;
+        vertical-align: middle;
+        font-size: .92rem;
+    }
+
+        .fancy-table tbody td:first-child {
+            padding-left: 24px;
+        }
+
+    .fancy-table tbody tr {
+        transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+    }
+
+        .fancy-table tbody tr:hover {
+            position: relative;
+            background: #f8f8ff;
+            box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #fff;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(31, 41, 64, .12);
+}
+
+.person-name {
+    font-weight: 700;
+}
+
+.person-email {
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+.role-pill,
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.role-pill {
+    padding: 7px 10px;
+    background: #f0efff;
+    color: #6259dd;
+}
+
+    .role-pill i {
+        font-size: .7rem;
+    }
+
+.status-pill {
+    padding: 7px 10px;
+}
+
+    .status-pill::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        box-shadow: 0 0 0 3px currentColor + "1";
+    }
+
+.status-active {
+    color: #168a62;
+    background: #e9f8f1;
+}
+
+.status-pending {
+    color: #b77809;
+    background: #fff6df;
+}
+
+.status-inactive {
+    color: #8a91a2;
+    background: #f0f2f5;
+}
+
+.action-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    color: #8d95a8;
+    background: transparent;
+    transition: .16s ease;
+}
+
+    .action-btn:hover {
+        color: var(--accent);
+        background: #efeeff;
+    }
+
+.sort-icon {
+    margin-left: 4px;
+    font-size: .65rem;
+    color: #c7ccd7;
+}
+
+@media (max-width: 767.98px) {
+    .table-card-header {
+        align-items: stretch !important;
+    }
+
+    .search-box {
+        max-width: none;
+        width: 100%;
+    }
+
+    .fancy-table tbody td, .fancy-table thead th {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}

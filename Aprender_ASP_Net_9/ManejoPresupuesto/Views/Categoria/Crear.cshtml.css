@@ -1,0 +1,86 @@
+﻿body {
+    min-height: 100vh;
+
+    background: #f5f6fa;
+    color: #202942;
+}
+
+.color_purpura {
+    background: #6258e8
+}
+
+.navbar-brand {
+    font-weight: 750;
+    letter-spacing: -.03em;
+}
+
+.brand-icon {
+    display: inline-grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    margin-right: .55rem;
+    border-radius: .65rem;
+    color: #fff;
+    background: #6258e8;
+}
+
+.intro {
+    padding: 3.5rem 0 2rem;
+}
+
+    .intro h1 {
+        font-weight: 750;
+        letter-spacing: -.04em;
+    }
+
+.eyebrow {
+    color: #6258e8;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.form-card {
+    border: 0;
+    border-radius: 1.2rem;
+    box-shadow: 0 1rem 3rem rgba(35, 44, 75, .08);
+}
+
+    .form-card .card-body {
+        padding: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+.section-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    min-height: 3rem;
+    border-color: #dce1ec;
+    border-radius: .65rem;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: #6258e8;
+        box-shadow: 0 0 0 .2rem rgba(98, 88, 232, .15);
+    }
+
+textarea.form-control {
+    min-height: 8rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: #6258e8;
+    --bs-btn-border-color: #6258e8;
+    --bs-btn-hover-bg: #5046d2;
+    --bs-btn-hover-border-color: #5046d2;
+    border-radius: .65rem;
+    font-weight: 650;
+}

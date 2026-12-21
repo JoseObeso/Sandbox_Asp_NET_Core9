@@ -68,7 +68,7 @@ namespace ManejoPresupuesto.Servicios
         {
             using var conecction = new SqlConnection(coneccionString);
             conecction.Open();
-            await conecction.ExecuteAsync(@"update Cuentas set Nombre = @Nombre, TipocuentaId = @TipocuentaId, Balance = @Balance, Descripcion = @Descripcion, Dfechaedicion = getdate() where Id = @id;", cuenta);
+            await conecction.ExecuteAsync(@" update Cuentas set Nombre = @Nombre, TipocuentaId = @TipocuentaId, Balance = @Balance, Descripcion = @Descripcion, Dfechaedicion = getdate() where Id = @id;", cuenta);
         }
 
 

@@ -1,66 +1,75 @@
-﻿<partial name="_cabecera" />
+﻿@model IEnumerable<Categoria>;
+
+
+<partial name="_cabecera" />
 
 
 <div class="table-responsive">
     <table class="table fancy-table align-middle" id="teamTable">
         <thead>
             <tr>
-                <th data-sort="name">Miembro <i class="bi bi-chevron-expand sort-icon"></i></th>
-                <th data-sort="role">Rol <i class="bi bi-chevron-expand sort-icon"></i></th>
-                <th data-sort="status">Estado <i class="bi bi-chevron-expand sort-icon"></i></th>
-                <th data-sort="date">Último acceso <i class="bi bi-chevron-expand sort-icon"></i></th>
-                <th class="text-end">Acciones</th>
+                <th data-sort="name">
+                    Id
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-receipt" viewBox="0 0 16 16">
+                        <path d="M1.92.506a.5.5 0 0 1 .434.14L3 1.293l.646-.647a.5.5 0 0 1 .708 0L5 1.293l.646-.647a.5.5 0 0 1 .708 0L7 1.293l.646-.647a.5.5 0 0 1 .708 0L9 1.293l.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .801.13l.5 1A.5.5 0 0 1 15 2v12a.5.5 0 0 1-.053.224l-.5 1a.5.5 0 0 1-.8.13L13 14.707l-.646.647a.5.5 0 0 1-.708 0L11 14.707l-.646.647a.5.5 0 0 1-.708 0L9 14.707l-.646.647a.5.5 0 0 1-.708 0L7 14.707l-.646.647a.5.5 0 0 1-.708 0L5 14.707l-.646.647a.5.5 0 0 1-.708 0L3 14.707l-.646.647a.5.5 0 0 1-.801-.13l-.5-1A.5.5 0 0 1 1 14V2a.5.5 0 0 1 .053-.224l.5-1a.5.5 0 0 1 .367-.27m.217 1.338L2 2.118v11.764l.137.274.51-.51a.5.5 0 0 1 .707 0l.646.647.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.509.509.137-.274V2.118l-.137-.274-.51.51a.5.5 0 0 1-.707 0L12 1.707l-.646.647a.5.5 0 0 1-.708 0L10 1.707l-.646.647a.5.5 0 0 1-.708 0L8 1.707l-.646.647a.5.5 0 0 1-.708 0L6 1.707l-.646.647a.5.5 0 0 1-.708 0L4 1.707l-.646.647a.5.5 0 0 1-.708 0z" />
+                        <path d="M3 4.5a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5m8-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5" />
+                    </svg></i>
+                </th>
+                <th data-sort="name">
+                    Nombre
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-universal-access" viewBox="0 0 16 16">
+                        <path d="M9.5 1.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0M6 5.5l-4.535-.442A.531.531 0 0 1 1.531 4H14.47a.531.531 0 0 1 .066 1.058L10 5.5V9l.452 6.42a.535.535 0 0 1-1.053.174L8.243 9.97c-.064-.252-.422-.252-.486 0l-1.156 5.624a.535.535 0 0 1-1.053-.174L6 9z" />
+                    </svg>
+                </th>
+                <th data-sort="role">
+                    Operacion
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-unindent" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M13 8a.5.5 0 0 0-.5-.5H5.707l2.147-2.146a.5.5 0 1 0-.708-.708l-3 3a.5.5 0 0 0 0 .708l3 3a.5.5 0 0 0 .708-.708L5.707 8.5H12.5A.5.5 0 0 0 13 8" />
+                        <path fill-rule="evenodd" d="M3.5 4a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 1 0v-7a.5.5 0 0 0-.5-.5" />
+                    </svg>
+                </th>
+                <th class="">Acciones</th>
             </tr>
         </thead>
         <tbody>
-            <!-- <tr> -->
-        <td data-name="Sofía Martínez">
-            <div class="d-flex align-items-center gap-3">
-                <img class="avatar" src="https://i.pravatar.cc/80?img=47" alt="Sofía Martínez">
-                <div><div class="person-name">Sofía Martínez</div><div class="person-email">sofia@ejemplo.com</div></div>
-            </div>
-        </td>
-        <td data-role="Diseño"><span class="role-pill"><i class="bi bi-palette-fill"></i>Diseño</span></td>
-        <td data-status="Activo"><span class="status-pill status-active">Activo</span></td>
-        <td data-date="2025-06-18">Hoy, 09:42</td>
-        <td class="text-end"><button class="action-btn" title="Editar"><i class="bi bi-pencil"></i></button><button class="action-btn" title="Más opciones"><i class="bi bi-three-dots"></i></button></td>
-        </tr>
-        <tr>
-            <td data-name="Mateo González">
-                <div class="d-flex align-items-center gap-3">
-                    <img class="avatar" src="https://i.pravatar.cc/80?img=12" alt="Mateo González">
-                    <div><div class="person-name">Mateo González</div><div class="person-email">mateo@ejemplo.com</div></div>
-                </div>
-            </td>
-            <td data-role="Desarrollo"><span class="role-pill"><i class="bi bi-code-slash"></i>Desarrollo</span></td>
-            <td data-status="Activo"><span class="status-pill status-active">Activo</span></td>
-            <td data-date="2025-06-17">Ayer, 18:20</td>
-            <td class="text-end"><button class="action-btn" title="Editar"><i class="bi bi-pencil"></i></button><button class="action-btn" title="Más opciones"><i class="bi bi-three-dots"></i></button></td>
-        </tr>
-        <tr>
-            <td data-name="Valentina Ruiz">
-                <div class="d-flex align-items-center gap-3">
-                    <img class="avatar" src="https://i.pravatar.cc/80?img=32" alt="Valentina Ruiz">
-                    <div><div class="person-name">Valentina Ruiz</div><div class="person-email">valentina@ejemplo.com</div></div>
-                </div>
-            </td>
-            <td data-role="Marketing"><span class="role-pill"><i class="bi bi-megaphone-fill"></i>Marketing</span></td>
-            <td data-status="Pendiente"><span class="status-pill status-pending">Pendiente</span></td>
-            <td data-date="2025-06-15">15 Jun, 11:05</td>
-            <td class="text-end"><button class="action-btn" title="Editar"><i class="bi bi-pencil"></i></button><button class="action-btn" title="Más opciones"><i class="bi bi-three-dots"></i></button></td>
-        </tr>
-        <tr>
-            <td data-name="Daniel Torres">
-                <div class="d-flex align-items-center gap-3">
-                    <img class="avatar" src="https://i.pravatar.cc/80?img=11" alt="Daniel Torres">
-                    <div><div class="person-name">Daniel Torres</div><div class="person-email">daniel@ejemplo.com</div></div>
-                </div>
-            </td>
-            <td data-role="Administración"><span class="role-pill"><i class="bi bi-shield-check"></i>Administración</span></td>
-            <td data-status="Inactivo"><span class="status-pill status-inactive">Inactivo</span></td>
-            <td data-date="2025-05-28">28 May, 16:30</td>
-            <td class="text-end"><button class="action-btn" title="Editar"><i class="bi bi-pencil"></i></button><button class="action-btn" title="Más opciones"><i class="bi bi-three-dots"></i></button></td>
-        </tr>
+
+
+            @foreach (var item in Model)
+            {
+                <tr>
+
+                    <td data-name="@item.Id">
+                        @item.Id
+                    </td>
+
+                    <td data-name="@item.Nombre">
+                        @item.Nombre
+                    </td>
+
+                    <td data-name="@item.TipoOperacionId.ToString()">
+                        @item.TipoOperacionId.ToString()
+                    </td>
+
+                    <td>
+                        <a class="btn btn-warning" asp-action="Editar" asp-controller="Categoria" asp-route-Id="@item.Id">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-lines-fill" viewBox="0 0 16 16">
+                                <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1z" />
+                            </svg> Editar
+                        </a>
+
+                        <a class="btn btn-danger" asp-controller="Categoria" asp-action="Eliminar" asp-route-Id="@item.Id">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill-x" viewBox="0 0 16 16">
+                                <path d="M11 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0m-9 8c0 1 1 1 1 1h5.256A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1 1.544-3.393Q8.844 9.002 8 9c-5 0-6 3-6 4" />
+                                <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m-.646-4.854.646.647.646-.647a.5.5 0 0 1 .708.708l-.647.646.647.646a.5.5 0 0 1-.708.708l-.646-.647-.646.647a.5.5 0 0 1-.708-.708l.647-.646-.647-.646a.5.5 0 0 1 .708-.708" />
+                            </svg> Eliminar
+                        </a>
+                    </td>
+
+                </tr>
+            }
+
+
+
         </tbody>
     </table>
 </div>

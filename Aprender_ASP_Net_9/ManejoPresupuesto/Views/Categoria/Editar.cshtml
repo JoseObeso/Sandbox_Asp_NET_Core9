@@ -2,6 +2,19 @@
 @model Categoria
 
 
+@{
+    string TipoEntidad = "Categoria";
+    ViewData["Title"] = "Registrar " + TipoEntidad;
+    ViewData["Subtitle"] = "Gestion de " + TipoEntidad;
+    ViewData["BotonCrear"] = "Crear " + TipoEntidad;
+    ViewData["BotonCrear"] = "Crear Transaccion";
+    ViewData["Principal"] = "Principal";
+}
+<partial name="~/Views/Shared/_cabecera.cshtml" />
+
+
+
+
 <partial name="_cabecera" />
 <main class="container pb-5" id="inicio">
     <header class="intro text-center">

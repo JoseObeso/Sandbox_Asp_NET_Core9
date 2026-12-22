@@ -1,10 +1,15 @@
 ﻿@using ManejoPresupuesto.Controllers
 @model IEnumerable<Cuenta>
 
+    
 @{
-    ViewData["Title"] = "Listado Principal";
-    // Calcular el total de balances
-    var totalBalance = Model.Sum(x => x.Balance);
+    string TipoEntidad = "Cuentas";
+    ViewData["Title"] = "Registrar " + TipoEntidad;
+    ViewData["Subtitle"] = "Gestion de " + TipoEntidad;
+    ViewData["BotonCrear"] = "Crear " + TipoEntidad;
+    ViewData["BotonCrear"] = "Crear Transaccion";
+    ViewData["Principal"] = "Principal";
+     var totalBalance = Model.Sum(x => x.Balance);
     // formatear a dos decimales
 
     string FormatearBalance(decimal Balance)
@@ -13,9 +18,12 @@
 
     }
 
-
-
 }
+<partial name="~/Views/Shared/_cabecera.cshtml" />
+
+
+
+
 
 <h3>Banco Facil - Cuentas de Ahorros </h3>
 <h5 class="bg-info">Beneficios de separar tu gratificación en tu Cuenta Digital BCP</h5>

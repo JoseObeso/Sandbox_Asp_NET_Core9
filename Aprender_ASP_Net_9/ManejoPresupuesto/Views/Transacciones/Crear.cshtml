@@ -1,0 +1,137 @@
+﻿@using ManejoPresupuesto.Models
+@model TransaccionViewModel
+@{
+    string TipoEntidad = "Transaccion";
+    ViewData["Title"] = "Registrar " + TipoEntidad;
+    ViewData["Subtitle"] = "Gestion de " + TipoEntidad;
+    ViewData["BotonCrear"] = "Crear " + TipoEntidad;
+    ViewData["Principal"] = "Principal";
+
+}
+<partial name="~/Views/Shared/_cabecera.cshtml" />
+
+
+<main class="container pb-5" id="inicio">
+    <header class="intro text-center">
+        <p class="eyebrow mb-2">Registra tu @TipoEntidad</p>
+        <p class="lead text-secondary mx-auto mb-0" style="max-width: 650px">Completa el Registro de Datos</p>
+    </header>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <section class="card form-card" aria-labelledby="form-title">
+                <div class="card-body">
+                    <h2 class="visually-hidden" id="form-title">Solicitud de información</h2>
+                    <form asp-controller="Transacciones" asp-action="Crear" method="post" class="needs-validation" id="applicationForm">
+                        <fieldset>
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <h3 class="section-heading mb-3">Información de @TipoEntidad</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="FechaTransaccion" class="form-label"></label>
+                                    <input class="form-control" asp-for="FechaTransaccion">
+                                    <span asp-validation-for="FechaTransaccion" class="text-danger"></span>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label asp-for="CuentaId" class="form-label"></label>
+                                    <select asp-for="CuentaId" asp-items="Model.Cuentas"
+                                            class="form-select">
+                                    </select>
+                                    <span asp-validation-for="CuentaId" class="text-danger"></span>
+
+
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="TipoOperacionId" class="form-label"></label>
+                                    <select asp-for="TipoOperacionId" asp-items="Html.GetEnumSelectList<TipoOperacion>()" class="form-select"></select>
+                                    <span asp-validation-for="TipoOperacionId" class="text-danger"></span>
+
+
+
+
+                                </div>
+                                <div class="col-md-6">
+
+                                    <label asp-for="CategoriaId" class="form-label"></label>
+                                    <select asp-for="CategoriaId"
+                                            class="form-select" asp-items="Model.Categorias">
+                                    </select>
+                                    <span asp-validation-for="CategoriaId" class="text-danger"></span>
+
+
+                                </div>
+
+
+                            </div>
+
+                            <hr class="my-4">
+                            <h3 class="section-heading mb-3">Monto</h3>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Monto" class="form-label"></label>
+                                    <input class="form-control" asp-for="Monto">
+                                    <span asp-validation-for="Monto" class="text-danger"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="Nota" class="form-label"></label>
+                                    <textarea class="form-control" asp-for="Nota"></textarea>
+                                    <span asp-validation-for="Nota" class="text-danger"></span>
+                                </div>
+                                <div class="col-12">
+                                </div>
+                            </div>
+
+                            <div class="form-check mt-4 mb-4">
+                            </div>
+                            <div class="d-grid d-sm-flex justify-content-sm-end">
+                                <button class="btn btn-primary btn-lg px-4" type="submit">Registrar Transaccion</button>
+                            </div>
+                            <div class="alert alert-success mt-4 mb-0 d-none" id="successMessage" role="status" aria-live="polite">¡Gracias! Tu formulario se ha validado correctamente.</div>
+
+                        </fieldset>
+
+                    </form>
+
+
+
+
+                </div>
+            </section>
+            <p class="text-center text-secondary small mt-3">Tus datos se tratarán de forma confidencial.</p>
+        </div>
+    </div>
+</main>
+
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(function(){
+            const UrlObtenerCategoria = '@Url.Action("MostrarCategorias")';
+           $("#TipoOperacionId").change(async function() {
+               const valorSeleccionado = $(this).val();
+               const respuesta = await fetch(UrlObtenerCategoria, {
+                   method:'POST',
+                       body:valorSeleccionado,
+                       headers:{
+                        'content-Type':'application/json'
+                       }
+               });
+               const json = await respuesta.json();
+               const opciones = json.map(Categoria => '<option value=' + Categoria.value + '>' + Categoria.text + '</option>' );
+               $("#CategoriaId").html(opciones);
+           })
+
+
+
+
+
+        })
+
+    </script>
+
+}
+

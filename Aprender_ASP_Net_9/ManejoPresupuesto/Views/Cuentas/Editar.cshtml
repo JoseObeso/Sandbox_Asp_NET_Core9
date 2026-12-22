@@ -1,7 +1,16 @@
 ﻿@model CuentaCreacionViewModel
+
 @{
-    ViewData["Title"] = "Editar Cuentas";
+    string TipoEntidad = "Cuentas";
+    ViewData["Title"] = "Registrar " + TipoEntidad;
+    ViewData["Subtitle"] = "Gestion de " + TipoEntidad;
+    ViewData["BotonCrear"] = "Crear " + TipoEntidad;
+    ViewData["BotonCrear"] = "Crear Transaccion";
+    ViewData["Principal"] = "Principal";
 }
+<partial name="~/Views/Shared/_cabecera.cshtml" />
+
+
 
 
 

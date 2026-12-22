@@ -11,6 +11,7 @@ namespace ManejoPresupuesto.Servicios
         Task BorrarCategoria(int Id);
         Task Crear(Categoria categoria);
         Task<IEnumerable<Categoria>> Listar();
+        Task<IEnumerable<Categoria>> ListarporCategorias(TipoOperacion tipoOperacionId);
         Task<Categoria> ObtenerParaActualizar(int Id);
     }
 
@@ -32,7 +33,7 @@ namespace ManejoPresupuesto.Servicios
                 coneccionString = configuration.GetConnectionString("DefaultConnectionServer95");
             }
         }
-      
+
 
         public async Task Crear(Categoria categoria)
         {
@@ -73,7 +74,14 @@ namespace ManejoPresupuesto.Servicios
         }
 
 
+        public async Task<IEnumerable<Categoria>> ListarporCategorias(TipoOperacion tipoOperacionId)
+        {
+            using var conecction = new SqlConnection(coneccionString);
+            conecction.Open();
+            return await conecction.QueryAsync<Categoria>(@"  SELECT Id, Nombre, TipoOperacionId, case when TipoOperacionId = 1 then 'Ingreso' else 'Gasto' end as Tipooperacion FROM Categorias   where habilitado = 1 and TipoOperacionId = @tipoOperacionId", new { tipoOperacionId });
+        }
 
+       
 
     }
 }

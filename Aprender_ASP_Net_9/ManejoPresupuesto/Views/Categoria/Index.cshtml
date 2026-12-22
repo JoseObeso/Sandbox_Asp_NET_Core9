@@ -1,7 +1,17 @@
 ﻿@model IEnumerable<Categoria>;
 
 
-<partial name="_cabecera" />
+ 
+@{
+    ViewData["Title"] = "Categoria";
+    ViewData["Subtitle"] = "Gestion Categoria";
+    ViewData["BotonCrear"] = "Crear Categoria";
+    ViewData["Principal"] = "Principal";
+
+}
+
+<partial name="~/Views/Shared/_cabecera.cshtml" />
+
 
 
 <div class="table-responsive">

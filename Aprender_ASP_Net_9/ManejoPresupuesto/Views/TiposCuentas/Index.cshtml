@@ -1,9 +1,20 @@
 ﻿@using ManejoPresupuesto.Controllers
 @model IEnumerable<TiposCuentas>
 
+
 @{
-    ViewData["Title"] = "Tipos Cuentas";
+    ViewData["Title"] = "Tipos de Cuentas Bancarias";
+    ViewData["Subtitle"] = "Gestion Tipos de Cuentas bancarias";
+    ViewData["BotonCrear"] = "Crear Tipo de Cuenta";
+   
+
+
+
 }
+
+
+
+<partial name="~/Views/Shared/_cabecera.cshtml" />
 
 
 <h3>Listado de Tipos Cuentas</h3>
